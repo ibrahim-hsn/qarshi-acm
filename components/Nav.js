@@ -8,7 +8,7 @@ export default function Nav() {
   const toggle = () => { const r = document.documentElement, d = (r.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light")) === "dark"; r.dataset.theme = d ? "light" : "dark"; try { localStorage.setItem("theme", r.dataset.theme); } catch (e) {} };
   return (<>
     <i className="bar" />
-    <header className="nav"><Link className="brand" href="/"><img src="/assets/logo.webp" alt="" width="32" height="32" />ACM Qarshi</Link><nav aria-label="Main">{links}</nav>
+    <header className="nav"><Link className="brand" href="/"><img src="/assets/logo.png" alt="" width="32" height="32" />ACM Qarshi</Link><nav aria-label="Main">{links}</nav>
       <button className="ic" onClick={toggle} aria-label="Switch light or dark theme">&#9680;</button>
       <button className="ic menu" popoverTarget="menu" aria-label="Open menu">&#9776;</button></header>
     <div id="menu" popover="auto" onClick={e => e.target.closest("a") && e.currentTarget.hidePopover()}>{links}</div>
