@@ -1,5 +1,4 @@
 "use client";
-import { motion } from "motion/react";
 import Tile from "./Tile";
 import Btn from "./Btn";
 import { SITE } from "@/data/site";
@@ -10,7 +9,7 @@ export default function Home() {
   const now = useNow(), n = SITE.events.filter(e => new Date(e.date) >= now).sort((a, b) => new Date(a.date) - new Date(b.date))[0], l = SITE.changelog[0];
   return (<section className="bento">
     <Tile className="hero-t" i={0}><p className="status">{n ? `Next: ${n.title}, ${fmt(n.date)}` : "Our first event will be announced soon"}</p>
-      <h1>{words.map((w, i) => <span className="w" key={i}><motion.span initial={{ y: "115%", rotate: 8 }} animate={{ y: 0, rotate: 0 }} transition={{ type: "spring", stiffness: 80, damping: 15, delay: .2 + i * .1 }}>{w}&nbsp;</motion.span></span>)}</h1>
+      <h1>{words.map((w, i) => <span className="w" key={i}><span style={{ animationDelay: `${.2 + i * .1}s` }}>{w}&nbsp;</span></span>)}</h1>
       <p className="lead">We are the ACM student chapter at Qarshi University. We run workshops, learning tracks and member projects, and document every one of them here.</p>
       <div className="cta"><Btn href="/events">See events</Btn><Btn href="/join" className="btn ghost">Get updates</Btn></div></Tile>
     <Tile className="s2 c-cobalt" i={1} href={n ? `/events/${n.id}` : "/events"}><small>Next event</small><h3>{n ? n.title : "First event coming soon"}</h3><p>{n ? `${fmt(n.date)}, ${n.place}` : "Follow updates to hear first."}</p></Tile>
