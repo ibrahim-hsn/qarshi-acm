@@ -1,1 +1,0 @@
-# qarshi-acm
