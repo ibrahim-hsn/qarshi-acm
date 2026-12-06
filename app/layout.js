@@ -1,5 +1,6 @@
 import "./globals.css";
-import Bg from "@/components/Bg";
+import Providers from "@/components/Providers";
+import DeferredBg from "@/components/DeferredBg";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import LD from "@/components/LD";
@@ -19,5 +20,5 @@ export default function Root({ children }) {
   return (<html lang="en" suppressHydrationWarning><head>
     <script dangerouslySetInnerHTML={{ __html: 'try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}' }} />
     <LD data={{ "@type": "EducationalOrganization", name: "ACM Student Chapter, Qarshi University", url: SITE_URL + "/", address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" }, parentOrganization: { "@type": "Organization", name: "Association for Computing Machinery", url: "https://www.acm.org" } }} />
-  </head><body className={`${bricolage.variable} ${instrument.variable}`}><Bg /><Nav /><main className="wrap">{children}</main><Footer /></body></html>);
+  </head><body className={`${bricolage.variable} ${instrument.variable}`}><Providers><DeferredBg /><Nav /><main className="wrap">{children}</main><Footer /></Providers></body></html>);
 }
