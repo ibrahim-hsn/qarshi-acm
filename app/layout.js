@@ -10,7 +10,7 @@ export const metadata = {
   metadataBase: new URL(SITE_URL), title: { default: "ACM Student Chapter, Qarshi University | Lahore", template: "%s | ACM Qarshi University" }, description: d, alternates: { canonical: "/" },
   robots: { index: true, follow: true, "max-image-preview": "large" },
   openGraph: { type: "website", siteName: "ACM Qarshi University", title: "ACM Student Chapter, Qarshi University", description: d, images: ["/assets/og.png"] },
-  twitter: { card: "summary_large_image", images: ["/assets/og.png"] }, icons: { icon: "/assets/logo.png" }
+  twitter: { card: "summary_large_image", images: ["/assets/og.png"] }, icons: { icon: "/assets/favicon.png" }
 };
 export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f3f6f3" }, { media: "(prefers-color-scheme: dark)", color: "#0b1626" }] };
 export default function Root({ children }) {
